@@ -1,5 +1,5 @@
 import { Suspense } from 'react';
-import { createClient } from '@/lib/supabase/server';
+import { getRequestAuthContext } from '@/lib/supabase/requestCache';
 import { searchLearningHistory } from '@/services/historyService';
 import { listUserTutors } from '@/services/tutorService';
 import { HistoryListClient } from '@/components/history/HistoryListClient';
@@ -10,8 +10,7 @@ export const metadata = {
 };
 
 async function HistoryContent() {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const { supabase, user } = await getRequestAuthContext();
   if (!user) return null;
 
   const [sessions, tutors] = await Promise.all([

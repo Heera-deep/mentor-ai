@@ -1,5 +1,5 @@
 import { Suspense } from 'react';
-import { createClient } from '@/lib/supabase/server';
+import { getRequestAuthContext } from '@/lib/supabase/requestCache';
 import { listUserTutors } from '@/services/tutorService';
 import { TutorsListClient } from '@/components/tutors/TutorsListClient';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -9,8 +9,7 @@ export const metadata = {
 };
 
 async function TutorsListContent() {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const { supabase, user } = await getRequestAuthContext();
   if (!user) return null;
   const tutors = await listUserTutors(supabase, user.id);
   return <TutorsListClient initialTutors={tutors} />;

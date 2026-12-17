@@ -1,6 +1,6 @@
 import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
-import { createClient } from '@/lib/supabase/server';
+import { getRequestAuthContext } from '@/lib/supabase/requestCache';
 import { isUuid } from '@/lib/security/validation';
 import { getSessionWithMessages } from '@/services/sessionService';
 import { HistoryDetailClient } from '@/components/history/HistoryDetailClient';
@@ -14,8 +14,7 @@ async function HistoryDetailContent({ params }) {
   const { id } = await params;
   if (!isUuid(id)) notFound();
 
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const { supabase, user } = await getRequestAuthContext();
   if (!user) return null;
 
   const data = await getSessionWithMessages(supabase, user.id, id);

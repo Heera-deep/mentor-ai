@@ -1,8 +1,7 @@
 import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
-import { createClient } from '@/lib/supabase/server';
+import { getRequestAuthContext } from '@/lib/supabase/requestCache';
 import { isUuid } from '@/lib/security/validation';
-import { getOrCreateProfile } from '@/services/profileService';
 import { getTutorById } from '@/services/tutorService';
 import { VoiceSessionClient } from '@/components/conversation/VoiceSessionClient';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -15,18 +14,11 @@ async function SessionContent({ params }) {
   const { id } = await params;
   if (!isUuid(id)) notFound();
 
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const { supabase, user, profile } = await getRequestAuthContext();
   if (!user) return null;
 
-  const [profile, directTutor] = await Promise.all([
-    getOrCreateProfile(supabase, user),
-    getTutorById(supabase, user.id, id),
-  ]);
+  let resolvedTutor = await getTutorById(supabase, user.id, id);
 
-  let resolvedTutor = directTutor;
-
-  // Also allow resolving by an existing session ID cleanly
   if (!resolvedTutor) {
     const { data: sessionRow } = await supabase
       .from('learning_sessions')

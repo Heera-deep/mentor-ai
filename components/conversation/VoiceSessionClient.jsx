@@ -52,6 +52,7 @@ function VoiceSessionInner({ tutor, initialConsent, userId }) {
   const sessionIdRef = useRef(null);
   const elapsedRef = useRef(0);
   const intentionalStopRef = useRef(false);
+  const preliminaryStreamRef = useRef(null);
 
   const { enqueueMessages, flushNow } = useTranscriptSync({
     sessionId,
@@ -132,21 +133,96 @@ function VoiceSessionInner({ tutor, initialConsent, userId }) {
     [enqueueMessages]
   );
 
-  const checkMicrophoneAccess = async () => {
+  const stopPreliminaryStream = useCallback(() => {
+    if (preliminaryStreamRef.current) {
+      preliminaryStreamRef.current.getTracks().forEach((track) => track.stop());
+      preliminaryStreamRef.current = null;
+    }
+  }, []);
+
+  const isPolicyBlocked = () => {
+    if (typeof document === 'undefined') return false;
+    const policy = document.featurePolicy || document.permissionsPolicy;
+    if (policy && typeof policy.allowsFeature === 'function') {
+      try {
+        return policy.allowsFeature('microphone') === false;
+      } catch {
+        return false;
+      }
+    }
+    return false;
+  };
+
+  const getMicPermissionState = async () => {
+    try {
+      if (typeof navigator === 'undefined' || !navigator.permissions?.query) return null;
+      const result = await navigator.permissions.query({ name: 'microphone' });
+      return result?.state || null;
+    } catch {
+      return null;
+    }
+  };
+
+  const classifyMicrophoneError = async (err) => {
+    if (typeof window !== 'undefined' && !window.isSecureContext) {
+      return 'Microphone access requires HTTPS (or localhost). Open MentorAI over HTTPS and retry.';
+    }
+    if (isPolicyBlocked()) {
+      return 'Microphone access is blocked by browser Permissions-Policy or an embedded frame. Open this session directly in a top-level browser tab.';
+    }
+    const name = err?.name || '';
+    const rawMsg = String(err?.message || '');
+
+    if (name === 'NotFoundError' || name === 'DevicesNotFoundError') {
+      return 'No microphone device was detected. Connect a microphone and try again.';
+    }
+    if (name === 'NotReadableError' || name === 'TrackStartError') {
+      return 'Your microphone could not be opened because another app or driver has locked the audio device.';
+    }
+    if (name === 'OverconstrainedError') {
+      return 'Your selected microphone does not support the requested audio settings.';
+    }
+    if (name === 'NotAllowedError' || name === 'PermissionDeniedError' || /notallowederror|permission denied|permission dismissed/i.test(rawMsg)) {
+      const permState = await getMicPermissionState();
+      if (/system/i.test(rawMsg) || permState === 'granted') {
+        return 'Browser site permission is allowed, but microphone access was blocked by your OS privacy settings or audio hardware. Enable Microphone access for your browser in Windows/macOS Privacy settings and retry.';
+      }
+      if (/dismiss/i.test(rawMsg)) {
+        return 'The microphone prompt was dismissed. Click Start Voice Conversation and choose Allow.';
+      }
+      return 'Microphone permission was denied. Please allow microphone access in your browser site settings and retry.';
+    }
+    return rawMsg || 'Unable to access your microphone.';
+  };
+
+  const ensureMicrophoneAccess = async () => {
     if (typeof navigator === 'undefined' || !navigator.mediaDevices?.getUserMedia) {
       throw new Error('Your browser does not support live microphone capture.');
     }
+    if (typeof window !== 'undefined' && !window.isSecureContext) {
+      throw new Error('Microphone access requires HTTPS (or localhost).');
+    }
+    if (isPolicyBlocked()) {
+      throw new Error('Microphone access is blocked by browser Permissions-Policy or an embedded frame. Open this page directly in a top-level browser tab.');
+    }
+
+    const permState = await getMicPermissionState();
+    if (permState === 'denied') {
+      throw new Error('Microphone permission was denied. Please allow microphone access in your browser site settings and retry.');
+    }
+
+    // When permission is already granted, let ElevenLabs SDK acquire the live stream cleanly
+    // without opening/closing a throwaway track before /api/sessions.
+    if (permState === 'granted') {
+      return;
+    }
+
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      stream.getTracks().forEach((track) => track.stop());
+      stopPreliminaryStream();
+      preliminaryStreamRef.current = await navigator.mediaDevices.getUserMedia({ audio: true });
     } catch (err) {
-      if (err?.name === 'NotAllowedError' || err?.name === 'PermissionDeniedError') {
-        throw new Error('Microphone permission was denied. Please allow microphone access in your browser site settings and retry.');
-      }
-      if (err?.name === 'NotFoundError') {
-        throw new Error('No microphone device was detected. Connect a microphone and try again.');
-      }
-      throw new Error('Unable to access your microphone.');
+      const friendly = await classifyMicrophoneError(err);
+      throw new Error(friendly);
     }
   };
 
@@ -165,7 +241,7 @@ function VoiceSessionInner({ tutor, initialConsent, userId }) {
         });
       }
 
-      await checkMicrophoneAccess();
+      await ensureMicrophoneAccess();
 
       const res = await fetch('/api/sessions', {
         method: 'POST',
@@ -200,6 +276,7 @@ function VoiceSessionInner({ tutor, initialConsent, userId }) {
         userId,
         stripAudioTags: true,
         onConnect: async ({ conversationId }) => {
+          stopPreliminaryStream();
           setPhase('live');
           if (conversationId && createdSessionId) {
             fetch(`/api/sessions/${createdSessionId}`, {
@@ -236,13 +313,28 @@ function VoiceSessionInner({ tutor, initialConsent, userId }) {
             return copy;
           });
         },
-        onError: (msg) => {
-          const messageText = typeof msg === 'string' ? msg : 'Voice connection interrupted.';
+        onError: async (msg, errObj) => {
+          stopPreliminaryStream();
+          let messageText = typeof msg === 'string' ? msg : 'Voice connection interrupted.';
+          if (
+            errObj &&
+            (errObj?.name === 'NotAllowedError' ||
+              errObj?.name === 'PermissionDeniedError' ||
+              errObj?.name === 'NotFoundError' ||
+              errObj?.name === 'NotReadableError' ||
+              /permission|microphone|audio/i.test(messageText))
+          ) {
+            messageText = await classifyMicrophoneError(errObj);
+          }
           setErrorInfo(messageText);
           setPhase('error');
           toast.error(messageText);
+          if (sessionIdRef.current) {
+            finalizeSessionOnServer(sessionIdRef.current, 'failed', elapsedRef.current);
+          }
         },
         onDisconnect: (details) => {
+          stopPreliminaryStream();
           if (intentionalStopRef.current) return;
           const dur = elapsedRef.current;
           setFinalDurationSeconds(dur);
@@ -257,6 +349,7 @@ function VoiceSessionInner({ tutor, initialConsent, userId }) {
         },
       });
     } catch (err) {
+      stopPreliminaryStream();
       const msg = err?.message || 'Unable to launch voice session.';
       setErrorInfo(msg);
       setPhase('error');
@@ -269,11 +362,12 @@ function VoiceSessionInner({ tutor, initialConsent, userId }) {
 
   useEffect(() => {
     return () => {
+      stopPreliminaryStream();
       if (sessionIdRef.current && !intentionalStopRef.current) {
         controls.endSession?.().catch(() => {});
       }
     };
-  }, [controls]);
+  }, [controls, stopPreliminaryStream]);
 
   const handleSendTextMessage = (text) => {
     if (status !== 'connected') return;

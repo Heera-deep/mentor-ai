@@ -1,6 +1,6 @@
 import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
-import { createClient } from '@/lib/supabase/server';
+import { getRequestAuthContext } from '@/lib/supabase/requestCache';
 import { isUuid } from '@/lib/security/validation';
 import { getTutorById } from '@/services/tutorService';
 import { TutorDetailClient } from '@/components/tutors/TutorDetailClient';
@@ -14,8 +14,7 @@ async function TutorDetailContent({ params }) {
   const { id } = await params;
   if (!isUuid(id)) notFound();
 
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const { supabase, user } = await getRequestAuthContext();
   if (!user) return null;
 
   const [tutor, sessionsRes] = await Promise.all([
