@@ -1,7 +1,5 @@
 import { Suspense } from 'react';
-import { createClient } from '@/lib/supabase/server';
-import { getOrCreateProfile } from '@/services/profileService';
-import { getUserDailyUsage } from '@/lib/security/rateLimit';
+import { getRequestAuthContext } from '@/lib/supabase/requestCache';
 import { SettingsClient } from '@/components/settings/SettingsClient';
 import { Skeleton } from '@/components/ui/skeleton';
 
@@ -10,15 +8,8 @@ export const metadata = {
 };
 
 async function SettingsContent() {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const { user, profile, usage } = await getRequestAuthContext();
   if (!user) return null;
-
-  const [profile, usage] = await Promise.all([
-    getOrCreateProfile(supabase, user),
-    getUserDailyUsage(supabase, user.id),
-  ]);
-
   return <SettingsClient initialProfile={profile} usage={usage} />;
 }
 

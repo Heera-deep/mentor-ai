@@ -6,7 +6,7 @@
   --bg-canvas: #f8fafc;
   --bg-surface: #ffffff;
   --bg-elevated: #f1f5f9;
-  --bg-input: rgba(255, 255, 255, 0.9);
+  --bg-input: rgba(255, 255, 255, 0.94);
   --border-subtle: rgba(15, 23, 42, 0.08);
   --border-strong: rgba(15, 23, 42, 0.16);
   --text-primary: #0f172a;
@@ -15,7 +15,7 @@
   --accent: #0d9488;
   --accent-hover: #0f766e;
   --accent-soft: rgba(13, 148, 136, 0.12);
-  --accent-glow: rgba(20, 184, 166, 0.22);
+  --accent-glow: rgba(20, 184, 166, 0.18);
   --grid-line: rgba(15, 23, 42, 0.045);
 }
 
@@ -23,7 +23,7 @@
   --bg-canvas: #07090b;
   --bg-surface: #0c1014;
   --bg-elevated: #11171c;
-  --bg-input: rgba(17, 24, 29, 0.72);
+  --bg-input: rgba(14, 20, 25, 0.9);
   --border-subtle: rgba(255, 255, 255, 0.08);
   --border-strong: rgba(255, 255, 255, 0.16);
   --text-primary: #f1f5f9;
@@ -32,8 +32,8 @@
   --accent: #14b8a6;
   --accent-hover: #2dd4bf;
   --accent-soft: rgba(20, 184, 166, 0.14);
-  --accent-glow: rgba(20, 184, 166, 0.28);
-  --grid-line: rgba(255, 255, 255, 0.04);
+  --accent-glow: rgba(20, 184, 166, 0.22);
+  --grid-line: rgba(255, 255, 255, 0.045);
 }
 
 @theme inline {
@@ -41,29 +41,39 @@
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
-html, body {
+html {
   background-color: var(--bg-canvas);
   color: var(--text-primary);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
-.bg-mentor-grid {
+body {
+  min-height: 100dvh;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  overflow-x: clip;
+}
+
+.bg-mentor-backdrop {
   background-image:
+    radial-gradient(ellipse 68% 58% at 50% 0%, var(--accent-glow), transparent 72%),
     linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 56px 56px;
-}
-
-.grid-fade-mask {
-  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.35) 55%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.35) 55%, transparent 100%);
+  background-size: 100% 100%, 56px 56px, 56px 56px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.5) 60%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.5) 60%, transparent 100%);
 }
 
 .glass-panel {
   background: var(--bg-input);
   border: 1px solid var(--border-subtle);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+}
+
+@media (min-width: 768px) {
+  .glass-panel {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
 }
 
 @keyframes orbBreathe {

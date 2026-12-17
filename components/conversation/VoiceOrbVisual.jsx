@@ -4,21 +4,18 @@ import { useEffect, useRef } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { cn } from '@/utils/cn';
 
-/**
- * Reusable volumetric AI voice orb driven strictly by explicit status/mode and real audio energy (0..1).
- * In non-live decorative contexts (preview), `ambient` enables a gentle calm breath without simulating speech.
- */
 export function VoiceOrbVisual({
-  state = 'idle', // 'idle' | 'connecting' | 'listening' | 'speaking' | 'error' | 'preview'
+  state = 'idle',
   audioLevel = 0,
   bars = [],
-  size = 'lg', // 'sm' | 'md' | 'lg'
+  size = 'lg',
   className,
 }) {
   const prefersReducedMotion = useReducedMotion();
   const canvasRef = useRef(null);
 
   const clampedLevel = Math.min(1, Math.max(0, Number(audioLevel) || 0));
+  const isAudioReactive = state === 'speaking' || state === 'listening';
   const dimensions =
     size === 'sm'
       ? 'h-32 w-32 sm:h-36 sm:w-36'
@@ -27,6 +24,7 @@ export function VoiceOrbVisual({
         : 'h-56 w-56 sm:h-72 sm:w-72';
 
   useEffect(() => {
+    if (!isAudioReactive) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
@@ -45,11 +43,6 @@ export function VoiceOrbVisual({
     const cx = pxSize / 2;
     const cy = pxSize / 2;
     const baseRadius = pxSize * 0.34;
-
-    if (state !== 'speaking' && state !== 'listening') {
-      return;
-    }
-
     const barCount = bars.length || 24;
     const strokeColor =
       state === 'speaking'
@@ -66,17 +59,13 @@ export function VoiceOrbVisual({
       const energy = bars[i] !== undefined ? bars[i] : clampedLevel * 0.6;
       const innerR = baseRadius + 8;
       const outerR = innerR + (prefersReducedMotion ? 4 : 4 + energy * (pxSize * 0.12));
-      const x1 = cx + Math.cos(angle) * innerR;
-      const y1 = cy + Math.sin(angle) * innerR;
-      const x2 = cx + Math.cos(angle) * outerR;
-      const y2 = cy + Math.sin(angle) * outerR;
       ctx.beginPath();
-      ctx.moveTo(x1, y1);
-      ctx.lineTo(x2, y2);
+      ctx.moveTo(cx + Math.cos(angle) * innerR, cy + Math.sin(angle) * innerR);
+      ctx.lineTo(cx + Math.cos(angle) * outerR, cy + Math.sin(angle) * outerR);
       ctx.stroke();
     }
     ctx.restore();
-  }, [state, clampedLevel, bars, prefersReducedMotion]);
+  }, [isAudioReactive, state, clampedLevel, bars, prefersReducedMotion]);
 
   const activeScale =
     prefersReducedMotion
@@ -89,42 +78,40 @@ export function VoiceOrbVisual({
             ? 0.98
             : 1;
 
-  const glowColor =
+  const haloBackground =
     state === 'error'
-      ? 'from-red-500/30 via-rose-500/15 to-transparent'
+      ? 'radial-gradient(circle, rgba(244,63,94,0.34) 0%, transparent 70%)'
       : state === 'speaking'
-        ? 'from-teal-400/45 via-cyan-400/20 to-transparent'
+        ? 'radial-gradient(circle, rgba(45,212,191,0.42) 0%, transparent 70%)'
         : state === 'listening'
-          ? 'from-sky-400/35 via-teal-400/20 to-transparent'
-          : 'from-teal-500/25 via-teal-600/10 to-transparent';
+          ? 'radial-gradient(circle, rgba(56,189,248,0.36) 0%, transparent 70%)'
+          : 'radial-gradient(circle, rgba(20,184,166,0.28) 0%, transparent 70%)';
 
   return (
     <div className={cn('relative flex items-center justify-center select-none', dimensions, className)}>
-      {/* Outer ambient halo */}
-      <motion.div
-        animate={{ scale: activeScale * 1.08 }}
-        transition={{ type: 'spring', stiffness: 180, damping: 18 }}
-        className={cn(
-          'pointer-events-none absolute inset-0 rounded-full bg-radial blur-2xl transition-colors duration-300',
-          glowColor
-        )}
-      />
-
-      {/* Acoustic radial canvas layer (only draws wave bars during live listening/speaking) */}
-      <canvas
-        ref={canvasRef}
+      <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full"
+        className="pointer-events-none absolute inset-0 rounded-full transition-opacity duration-300"
+        style={{ background: haloBackground }}
       />
 
-      {/* Core glassmorphic obsidian sphere inspired by reference orb */}
+      {isAudioReactive ? (
+        <canvas
+          ref={canvasRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full"
+        />
+      ) : null}
+
       <motion.div
         animate={
           prefersReducedMotion
-            ? { scale: 1 }
+            ? undefined
             : state === 'connecting'
               ? { scale: [0.96, 1.03, 0.96] }
-              : { scale: activeScale }
+              : isAudioReactive
+                ? { scale: activeScale }
+                : undefined
         }
         transition={
           state === 'connecting'
@@ -132,9 +119,9 @@ export function VoiceOrbVisual({
             : { type: 'spring', stiffness: 220, damping: 20 }
         }
         className={cn(
-          'relative flex h-[68%] w-[68%] items-center justify-center overflow-hidden rounded-full border transition-all duration-300 shadow-2xl',
+          'relative flex h-[68%] w-[68%] items-center justify-center overflow-hidden rounded-full border shadow-2xl transition-colors duration-300',
           state === 'error'
-            ? 'border-red-400/40 bg-slate-950/90 shadow-red-500/20'
+            ? 'border-red-400/40 bg-slate-950 shadow-red-500/20'
             : state === 'speaking'
               ? 'border-teal-300/50 bg-[#041416] shadow-teal-400/30'
               : state === 'listening'
@@ -142,7 +129,6 @@ export function VoiceOrbVisual({
                 : 'border-teal-500/30 bg-[#071113] shadow-teal-500/20'
         )}
       >
-        {/* Internal swirling Fresnel highlight */}
         <div
           className={cn(
             'pointer-events-none absolute -inset-4 rounded-full opacity-90',
@@ -161,13 +147,13 @@ export function VoiceOrbVisual({
         />
         <div className="pointer-events-none absolute inset-[2px] rounded-full border border-white/10" />
         <div
-          className="pointer-events-none relative h-[52%] w-[52%] rounded-full blur-md transition-opacity duration-200"
+          className="pointer-events-none relative h-[52%] w-[52%] rounded-full transition-opacity duration-200"
           style={{
             opacity: state === 'idle' ? 0.35 : 0.5 + clampedLevel * 0.5,
             background:
               state === 'error'
-                ? 'radial-gradient(circle, rgba(248,113,113,0.55), transparent 70%)'
-                : 'radial-gradient(circle, rgba(45,212,191,0.65), transparent 72%)',
+                ? 'radial-gradient(circle, rgba(248,113,113,0.5) 0%, transparent 72%)'
+                : 'radial-gradient(circle, rgba(45,212,191,0.58) 0%, transparent 72%)',
           }}
         />
       </motion.div>

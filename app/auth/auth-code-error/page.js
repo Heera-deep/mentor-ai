@@ -20,8 +20,8 @@ async function ErrorReason({ searchParams }) {
 
 export default function AuthCodeErrorPage({ searchParams }) {
   return (
-    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[var(--bg-canvas)] px-4 py-12">
-      <div className="bg-mentor-grid grid-fade-mask pointer-events-none fixed inset-0 opacity-70" />
+    <main className="relative flex min-h-dvh overflow-x-clip items-center justify-center overflow-hidden bg-[var(--bg-canvas)] px-4 py-12">
+      <div aria-hidden="true" className="bg-mentor-backdrop pointer-events-none absolute inset-x-0 top-0 z-0 h-[540px]" />
       <div className="glass-panel relative z-10 w-full max-w-md rounded-2xl p-8 text-center shadow-2xl">
         <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-red-500/15 text-red-400">
           <AlertCircle className="h-6 w-6" />

@@ -1,7 +1,4 @@
-'use client';
-
 import Link from 'next/link';
-import { motion } from 'framer-motion';
 import { ArrowRight, History, Mic, ShieldCheck, Sliders, Sparkles } from 'lucide-react';
 import { VoiceOrbVisual } from '@/components/conversation/VoiceOrbVisual';
 import { Button } from '@/components/ui/button';
@@ -38,14 +35,8 @@ const FEATURES = [
 export function LandingHero() {
   return (
     <div className="relative z-10">
-      {/* Hero section */}
-      <section className="mx-auto flex max-w-5xl flex-col items-center px-4 pb-16 pt-12 text-center sm:px-6 sm:pt-20">
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45 }}
-          className="flex flex-col items-center"
-        >
+      <section className="mx-auto flex max-w-5xl flex-col items-center px-4 pb-16 pt-10 text-center sm:px-6 sm:pt-16">
+        <div className="flex flex-col items-center">
           <VoiceOrbVisual state="preview" size="md" className="mb-4" />
 
           <Badge className="mb-5 px-3.5 py-1 text-xs">
@@ -75,10 +66,9 @@ export function LandingHero() {
               <Link href="/#categories">Explore Categories</Link>
             </Button>
           </div>
-        </motion.div>
+        </div>
 
-        {/* Minimal central preview pill cards echoing the reference UI */}
-        <div className="mt-14 grid w-full max-w-3xl gap-3 sm:grid-cols-3 text-left">
+        <div className="mt-14 grid w-full max-w-3xl gap-3 text-left sm:grid-cols-3">
           <div className="glass-panel rounded-2xl p-4">
             <span className="inline-block rounded-lg bg-teal-500/15 px-2.5 py-0.5 text-xs font-medium text-teal-600 dark:text-teal-300">
               Spoken English
@@ -106,7 +96,6 @@ export function LandingHero() {
         </div>
       </section>
 
-      {/* Capabilities grid */}
       <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {FEATURES.map((feat) => {
@@ -129,7 +118,6 @@ export function LandingHero() {
         </div>
       </section>
 
-      {/* Categories Overview */}
       <section id="categories" className="mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-6">
         <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
@@ -152,7 +140,7 @@ export function LandingHero() {
           {CATEGORY_GROUPS.map((group) => (
             <div
               key={group.id}
-              className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/80 p-5"
+              className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5"
             >
               <span className={`inline-block rounded-lg border px-2.5 py-0.5 text-xs font-medium ${group.badgeClass}`}>
                 {group.label}

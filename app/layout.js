@@ -66,12 +66,12 @@ export default function RootLayout({ children }) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${inter.variable} ${geistMono.variable} antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="min-h-full bg-[var(--bg-canvas)] text-[var(--text-primary)] font-sans selection:bg-teal-500/30 selection:text-teal-200">
+      <body className="min-h-dvh bg-[var(--bg-canvas)] text-[var(--text-primary)] font-sans selection:bg-teal-500/30 selection:text-teal-200">
         <ThemeProvider>
           {children}
           <Toaster

@@ -39,8 +39,8 @@ const PILLARS = [
 
 export default function PrivacyPage() {
   return (
-    <div className="relative flex min-h-screen flex-col bg-[var(--bg-canvas)]">
-      <div className="bg-mentor-grid grid-fade-mask pointer-events-none fixed inset-0 opacity-70" />
+    <div className="relative flex min-h-dvh overflow-x-clip flex-col bg-[var(--bg-canvas)]">
+      <div aria-hidden="true" className="bg-mentor-backdrop pointer-events-none absolute inset-x-0 top-0 z-0 h-[540px]" />
       <PublicNavbar />
 
       <main className="relative z-10 mx-auto w-full max-w-4xl flex-1 px-4 py-14 sm:px-6">

@@ -12,15 +12,10 @@ export function AppShell({ children, initialUser, initialProfile, initialUsage }
 
   return (
     <AuthProvider initialUser={initialUser} initialProfile={initialProfile}>
-      <div className="relative flex min-h-screen w-full overflow-x-hidden bg-[var(--bg-canvas)]">
-        {/* Atmospheric reference-inspired background grid + soft radial teal glow */}
+      <div className="relative flex min-h-dvh w-full overflow-x-clip bg-[var(--bg-canvas)]">
         <div
           aria-hidden="true"
-          className="bg-mentor-grid grid-fade-mask pointer-events-none fixed inset-0 z-0 opacity-75"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none fixed left-1/2 top-0 z-0 h-[420px] w-[760px] -translate-x-1/2 rounded-full bg-teal-500/10 blur-[130px] dark:bg-teal-500/14"
+          className="bg-mentor-backdrop pointer-events-none absolute inset-x-0 top-0 z-0 h-[580px]"
         />
 
         <Sidebar

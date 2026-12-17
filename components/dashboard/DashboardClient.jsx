@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { motion } from 'framer-motion';
 import {
   ArrowRight,
   ArrowUp,
@@ -48,12 +47,7 @@ export function DashboardClient({ firstName, dashboardData, usage }) {
       <section className="mx-auto flex max-w-3xl flex-col items-center pt-1 sm:pt-4">
         <VoiceOrbVisual state="preview" size="md" className="mb-2" />
 
-        <motion.div
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.35 }}
-          className="w-full space-y-6"
-        >
+        <div className="w-full space-y-6">
           <div className="space-y-1 text-left">
             <p className="text-2xl font-medium tracking-tight text-[var(--text-secondary)] sm:text-3xl">
               Hey! {firstName}
@@ -121,7 +115,7 @@ export function DashboardClient({ firstName, dashboardData, usage }) {
               </Button>
             </div>
           </form>
-        </motion.div>
+        </div>
       </section>
 
       {/* Real Stats Overview + Continue Learning */}

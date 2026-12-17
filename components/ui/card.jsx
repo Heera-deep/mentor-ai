@@ -6,7 +6,7 @@ const Card = forwardRef(function Card({ className, ...props }, ref) {
     <div
       ref={ref}
       className={cn(
-        'rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/85 text-[var(--text-primary)] shadow-sm backdrop-blur-sm transition-colors',
+        'rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 text-[var(--text-primary)] shadow-sm transition-colors',
         className
       )}
       {...props}

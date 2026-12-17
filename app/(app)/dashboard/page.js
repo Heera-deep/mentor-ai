@@ -1,8 +1,6 @@
 import { Suspense } from 'react';
-import { createClient } from '@/lib/supabase/server';
-import { getOrCreateProfile } from '@/services/profileService';
+import { getRequestAuthContext } from '@/lib/supabase/requestCache';
 import { getDashboardData } from '@/services/sessionService';
-import { getUserDailyUsage } from '@/lib/security/rateLimit';
 import { getFirstName } from '@/utils/formatters';
 import { DashboardClient } from '@/components/dashboard/DashboardClient';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -27,16 +25,10 @@ function DashboardSkeleton() {
 }
 
 async function DashboardContent() {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const { supabase, user, profile, usage } = await getRequestAuthContext();
   if (!user) return null;
 
-  const [profile, dashboardData, usage] = await Promise.all([
-    getOrCreateProfile(supabase, user),
-    getDashboardData(supabase, user.id),
-    getUserDailyUsage(supabase, user.id),
-  ]);
-
+  const dashboardData = await getDashboardData(supabase, user.id);
   const firstName = getFirstName(profile?.full_name || user.user_metadata?.full_name, user.email);
 
   return (

@@ -1,6 +1,5 @@
 import { Suspense } from 'react';
-import { createClient } from '@/lib/supabase/server';
-import { getOrCreateProfile } from '@/services/profileService';
+import { getRequestAuthContext } from '@/lib/supabase/requestCache';
 import { TutorWizard } from '@/components/tutors/TutorWizard';
 import { Skeleton } from '@/components/ui/skeleton';
 
@@ -10,9 +9,7 @@ export const metadata = {
 
 async function NewTutorContent({ searchParams }) {
   const params = await searchParams;
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  const profile = user ? await getOrCreateProfile(supabase, user) : null;
+  const { profile } = await getRequestAuthContext();
 
   return (
     <TutorWizard
