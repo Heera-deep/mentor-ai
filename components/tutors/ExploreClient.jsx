@@ -57,7 +57,7 @@ export function ExploreClient() {
           />
         </div>
 
-        <div className="flex flex-wrap gap-2" role="tablist" aria-label="Category groups">
+        <div className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible sm:pb-0" role="tablist" aria-label="Category groups">
           {groups.map((grp) => {
             const active = selectedGroup === grp.id;
             return (
@@ -67,7 +67,7 @@ export function ExploreClient() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setSelectedGroup(grp.id)}
-                className={`rounded-xl border px-3.5 py-1.5 text-xs font-medium transition cursor-pointer ${
+                className={`shrink-0 whitespace-nowrap rounded-xl border px-3.5 py-1.5 text-xs font-medium transition cursor-pointer ${
                   active
                     ? 'border-teal-500/40 bg-teal-500/15 text-teal-600 dark:text-teal-300'
                     : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
@@ -102,7 +102,7 @@ export function ExploreClient() {
             >
               <CardHeader className="pb-3">
                 <div className="flex items-center justify-between gap-2">
-                  <span className={`inline-block rounded-lg border px-2.5 py-0.5 text-[11px] font-medium ${getGroupBadgeClass(cat.group)}`}>
+                  <span className={`inline-block shrink-0 whitespace-nowrap rounded-lg border px-2.5 py-0.5 text-[11px] font-medium ${getGroupBadgeClass(cat.group)}`}>
                     {cat.group}
                   </span>
                   {cat.safetyNotice ? (

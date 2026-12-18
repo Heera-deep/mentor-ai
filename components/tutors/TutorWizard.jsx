@@ -275,7 +275,7 @@ export function TutorWizard({
       ) : null}
 
       <Card className="glass-panel">
-        <CardContent className="p-6 sm:p-8">
+        <CardContent className="p-4 sm:p-8">
           {/* STEP 1: CATEGORY */}
           {step === 1 ? (
             <div className="min-w-0 space-y-5">
@@ -509,7 +509,7 @@ export function TutorWizard({
                     key={mins}
                     type="button"
                     onClick={() => setSessionDuration(mins)}
-                    className={`rounded-xl border py-3 text-sm font-semibold transition cursor-pointer ${
+                    className={`whitespace-nowrap rounded-xl border py-3 text-sm font-semibold transition cursor-pointer ${
                       sessionDuration === mins
                         ? 'border-teal-500 bg-teal-500/15 text-teal-600 dark:text-teal-300'
                         : 'border-[var(--border-subtle)] bg-[var(--bg-elevated)]/40 text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
@@ -551,8 +551,8 @@ export function TutorWizard({
 
               <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/55 p-5 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div>
-                    <h3 className="text-lg font-semibold">{tutorName}</h3>
+                  <div className="min-w-0">
+                    <h3 className="break-words text-lg font-semibold">{tutorName}</h3>
                     <p className="text-xs text-[var(--text-muted)]">
                       {selectedCategory.group} • {effectiveCategoryName}
                     </p>
@@ -581,12 +581,12 @@ export function TutorWizard({
 
                 <div>
                   <span className="text-xs text-[var(--text-muted)]">Learning Goal</span>
-                  <p className="mt-0.5 text-sm">{previewVariables.learning_goal}</p>
+                  <p className="mt-0.5 break-words text-sm">{previewVariables.learning_goal}</p>
                 </div>
 
                 <div>
                   <span className="text-xs text-[var(--text-muted)]">Focus Areas &amp; Personalization Context</span>
-                  <p className="mt-0.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+                  <p className="mt-0.5 break-words text-xs leading-relaxed text-[var(--text-secondary)]">
                     {previewVariables.focus_areas}
                   </p>
                 </div>

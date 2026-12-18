@@ -43,7 +43,7 @@ export default function PrivacyPage() {
       <div aria-hidden="true" className="bg-mentor-backdrop pointer-events-none absolute inset-x-0 top-0 z-0 h-[540px]" />
       <PublicNavbar />
 
-      <main className="relative z-10 mx-auto w-full max-w-4xl flex-1 px-4 py-14 sm:px-6">
+      <main className="relative z-10 mx-auto w-full max-w-4xl flex-1 px-4 py-10 sm:px-6 sm:py-14">
         <div className="mb-10 max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-widest text-teal-600 dark:text-teal-400">
             Trust &amp; Transparency

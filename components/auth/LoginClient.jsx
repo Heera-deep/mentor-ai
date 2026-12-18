@@ -62,7 +62,7 @@ export function LoginClient({ nextPath = '/dashboard', initialError = '' }) {
   };
 
   return (
-    <div className="glass-panel relative z-10 w-full max-w-md rounded-3xl p-7 shadow-2xl sm:p-9">
+    <div className="glass-panel relative z-10 w-full max-w-md rounded-3xl p-5 shadow-2xl sm:p-9">
       <div className="mb-7 flex flex-col items-center text-center">
         <Logo href="/" className="mb-5" />
         <h1 className="text-2xl font-semibold tracking-tight text-[var(--text-primary)]">
@@ -89,9 +89,9 @@ export function LoginClient({ nextPath = '/dashboard', initialError = '' }) {
           variant="outline"
           disabled={loadingProvider !== null}
           onClick={() => handleOAuthLogin('google')}
-          className="w-full justify-between rounded-xl border-[var(--border-strong)] bg-[var(--bg-surface)] px-5 hover:border-teal-500/40"
+          className="w-full justify-between rounded-xl border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 hover:border-teal-500/40 sm:px-5"
         >
-          <span className="flex items-center gap-3 font-medium">
+          <span className="flex min-w-0 items-center gap-3 font-medium">
             {loadingProvider === 'google' ? (
               <Loader2 className="h-4 w-4 animate-spin text-teal-500" />
             ) : (
@@ -108,9 +108,9 @@ export function LoginClient({ nextPath = '/dashboard', initialError = '' }) {
           variant="outline"
           disabled={loadingProvider !== null}
           onClick={() => handleOAuthLogin('github')}
-          className="w-full justify-between rounded-xl border-[var(--border-strong)] bg-[var(--bg-surface)] px-5 hover:border-teal-500/40"
+          className="w-full justify-between rounded-xl border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 hover:border-teal-500/40 sm:px-5"
         >
-          <span className="flex items-center gap-3 font-medium">
+          <span className="flex min-w-0 items-center gap-3 font-medium">
             {loadingProvider === 'github' ? (
               <Loader2 className="h-4 w-4 animate-spin text-teal-500" />
             ) : (

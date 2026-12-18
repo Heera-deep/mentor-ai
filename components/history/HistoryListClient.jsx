@@ -151,24 +151,29 @@ export function HistoryListClient({ initialSessions, tutors }) {
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <div className="flex items-center gap-2 text-xs text-[var(--text-secondary)]">
-            <Calendar className="h-3.5 w-3.5 text-[var(--text-muted)]" />
-            <label htmlFor="from-date">From</label>
-            <Input
-              id="from-date"
-              type="date"
-              value={fromDate}
-              onChange={(e) => setFromDate(e.target.value)}
-              className="h-9 w-36 text-xs"
-            />
-            <label htmlFor="to-date">To</label>
-            <Input
-              id="to-date"
-              type="date"
-              value={toDate}
-              onChange={(e) => setToDate(e.target.value)}
-              className="h-9 w-36 text-xs"
-            />
+          <div className="grid w-full gap-2 text-xs text-[var(--text-secondary)] sm:flex sm:w-auto sm:flex-wrap sm:items-center">
+            <div className="flex items-center gap-2">
+              <Calendar className="h-3.5 w-3.5 shrink-0 text-[var(--text-muted)]" />
+              <label htmlFor="from-date" className="w-9 shrink-0 sm:w-auto">From</label>
+              <Input
+                id="from-date"
+                type="date"
+                value={fromDate}
+                onChange={(e) => setFromDate(e.target.value)}
+                className="h-9 flex-1 text-xs sm:w-36 sm:flex-initial"
+              />
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="w-3.5 shrink-0 sm:hidden" aria-hidden="true" />
+              <label htmlFor="to-date" className="w-9 shrink-0 sm:w-auto">To</label>
+              <Input
+                id="to-date"
+                type="date"
+                value={toDate}
+                onChange={(e) => setToDate(e.target.value)}
+                className="h-9 flex-1 text-xs sm:w-36 sm:flex-initial"
+              />
+            </div>
           </div>
 
           {(query || category !== 'All' || tutorId !== 'All' || fromDate || toDate) ? (
@@ -208,11 +213,13 @@ export function HistoryListClient({ initialSessions, tutors }) {
             >
               <Link href={`/history/${session.id}`} className="min-w-0 flex-1 space-y-1.5">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="truncate text-base font-semibold hover:text-teal-500 transition">
+                  <h2 className="min-w-0 max-w-full truncate text-base font-semibold hover:text-teal-500 transition">
                     {session.tutor_name_snapshot || 'AI Tutor'}
                   </h2>
-                  <Badge variant="secondary">{session.category_snapshot || 'General'}</Badge>
-                  <Badge variant={session.status === 'completed' ? 'default' : 'outline'} className="capitalize">
+                  <Badge variant="secondary" className="max-w-full shrink-0">
+                    <span className="truncate">{session.category_snapshot || 'General'}</span>
+                  </Badge>
+                  <Badge variant={session.status === 'completed' ? 'default' : 'outline'} className="shrink-0 whitespace-nowrap capitalize">
                     {session.status}
                   </Badge>
                 </div>
@@ -222,7 +229,7 @@ export function HistoryListClient({ initialSessions, tutors }) {
                 </p>
               </Link>
 
-              <div className="flex shrink-0 items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2 sm:shrink-0">
                 {session.tutor_id ? (
                   <Button asChild size="sm" variant="outline" className="rounded-xl">
                     <Link href={`/session/${session.tutor_id}`}>

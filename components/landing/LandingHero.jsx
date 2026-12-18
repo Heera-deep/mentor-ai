@@ -44,7 +44,7 @@ export function LandingHero() {
             Real-Time Conversational AI Learning
           </Badge>
 
-          <h1 className="max-w-3xl text-4xl font-bold tracking-tight text-[var(--text-primary)] sm:text-6xl">
+          <h1 className="max-w-3xl text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-6xl">
             Personal AI Voice Tutors Built Around{' '}
             <span className="bg-gradient-to-r from-teal-400 to-cyan-400 bg-clip-text text-transparent">
               Your Goals
@@ -55,7 +55,7 @@ export function LandingHero() {
             Design custom AI mentors across languages, programming, academics, and career skills. Practice in real time with natural voice and keep complete, searchable transcripts.
           </p>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-8 flex w-full max-w-xs flex-col gap-3 sm:w-auto sm:max-w-none sm:flex-row">
             <Button asChild size="lg" className="rounded-xl px-7">
               <Link href="/login">
                 Start Learning Free
@@ -69,7 +69,7 @@ export function LandingHero() {
         </div>
 
         <div className="mt-14 grid w-full max-w-3xl gap-3 text-left sm:grid-cols-3">
-          <div className="glass-panel rounded-2xl p-4">
+          <div className="glass-panel min-w-0 rounded-2xl p-4">
             <span className="inline-block rounded-lg bg-teal-500/15 px-2.5 py-0.5 text-xs font-medium text-teal-600 dark:text-teal-300">
               Spoken English
             </span>
@@ -77,7 +77,7 @@ export function LandingHero() {
               Daily fluency practice with gentle pronunciation feedback
             </p>
           </div>
-          <div className="glass-panel rounded-2xl p-4">
+          <div className="glass-panel min-w-0 rounded-2xl p-4">
             <span className="inline-block rounded-lg bg-cyan-500/15 px-2.5 py-0.5 text-xs font-medium text-cyan-600 dark:text-cyan-300">
               React &amp; JS
             </span>
@@ -85,7 +85,7 @@ export function LandingHero() {
               Hands-on conceptual voice coaching &amp; architecture reviews
             </p>
           </div>
-          <div className="glass-panel rounded-2xl p-4">
+          <div className="glass-panel min-w-0 rounded-2xl p-4">
             <span className="inline-block rounded-lg bg-amber-500/15 px-2.5 py-0.5 text-xs font-medium text-amber-600 dark:text-amber-300">
               Interview Prep
             </span>

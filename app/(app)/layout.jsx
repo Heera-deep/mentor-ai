@@ -17,7 +17,7 @@ function AppLayoutSkeleton() {
       <div className="hidden md:block w-[68px] shrink-0" />
       <div className="mx-auto w-full max-w-5xl space-y-6 pt-12">
         <Skeleton className="mx-auto h-40 w-40 rounded-full" />
-        <Skeleton className="mx-auto h-10 w-80" />
+        <Skeleton className="mx-auto h-10 w-full max-w-80" />
         <div className="grid gap-4 sm:grid-cols-3">
           <Skeleton className="h-28 rounded-2xl" />
           <Skeleton className="h-28 rounded-2xl" />

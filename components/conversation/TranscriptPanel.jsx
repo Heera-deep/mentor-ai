@@ -35,7 +35,7 @@ export function TranscriptPanel({
   return (
     <aside
       aria-label="Live conversation transcript"
-      className="fixed inset-x-0 bottom-0 z-40 flex h-[70vh] flex-col rounded-t-3xl border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 shadow-2xl backdrop-blur-xl lg:static lg:h-[calc(100vh-11rem)] lg:w-96 lg:shrink-0 lg:rounded-2xl lg:border"
+      className="fixed inset-x-0 bottom-0 z-40 flex h-[70dvh] max-h-[calc(100dvh-2rem)] flex-col rounded-t-3xl border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 shadow-2xl backdrop-blur-xl lg:static lg:h-[calc(100vh-11rem)] lg:w-96 lg:shrink-0 lg:rounded-2xl lg:border"
     >
       <div className="flex items-center justify-between border-b border-[var(--border-subtle)] px-4 py-3.5">
         <div className="flex items-center gap-2">
@@ -84,7 +84,7 @@ export function TranscriptPanel({
                 </div>
                 <div
                   className={cn(
-                    'rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed',
+                    'break-words rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed',
                     isAssistant
                       ? 'rounded-tl-sm border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-primary)]'
                       : 'rounded-tr-sm bg-teal-500/20 text-[var(--text-primary)] border border-teal-500/30'

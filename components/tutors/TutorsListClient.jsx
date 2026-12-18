@@ -112,11 +112,11 @@ export function TutorsListClient({ initialTutors }) {
           {filtered.map((tutor) => (
             <Card key={tutor.id} className="glass-panel flex flex-col justify-between transition hover:border-teal-500/35">
               <CardHeader className="pb-3">
-                <div className="flex items-start justify-between gap-2">
-                  <span className={`rounded-lg border px-2.5 py-0.5 text-[11px] font-medium ${getGroupBadgeClass(tutor.category_group)}`}>
+                <div className="flex min-w-0 items-start justify-between gap-2">
+                  <span className={`min-w-0 max-w-full truncate rounded-lg border px-2.5 py-0.5 text-[11px] font-medium ${getGroupBadgeClass(tutor.category_group)}`}>
                     {tutor.category}
                   </span>
-                  <Badge variant="secondary">{tutor.session_duration}m</Badge>
+                  <Badge variant="secondary" className="shrink-0 whitespace-nowrap">{tutor.session_duration}m</Badge>
                 </div>
                 <CardTitle className="mt-2.5 truncate text-lg">
                   <Link href={`/tutors/${tutor.id}`} className="hover:text-teal-500 transition">
@@ -142,7 +142,7 @@ export function TutorsListClient({ initialTutors }) {
                       Start Learning
                     </Link>
                   </Button>
-                  <Button asChild size="icon" variant="outline" aria-label={`Edit ${tutor.tutor_name}`} className="h-9 w-9 rounded-xl">
+                  <Button asChild size="icon" variant="outline" aria-label={`Edit ${tutor.tutor_name}`} className="h-9 w-9 shrink-0 rounded-xl">
                     <Link href={`/tutors/${tutor.id}`}>
                       <Edit3 className="h-4 w-4" />
                     </Link>
@@ -153,7 +153,7 @@ export function TutorsListClient({ initialTutors }) {
                     variant="ghost"
                     aria-label={`Delete ${tutor.tutor_name}`}
                     onClick={() => setDeleteTarget(tutor)}
-                    className="h-9 w-9 rounded-xl text-red-500 hover:bg-red-500/10 hover:text-red-400"
+                    className="h-9 w-9 shrink-0 rounded-xl text-red-500 hover:bg-red-500/10 hover:text-red-400"
                   >
                     <Trash2 className="h-4 w-4" />
                   </Button>

@@ -204,7 +204,7 @@ export function SettingsClient({ initialProfile, usage }) {
             {/* Theme Selection */}
             <div className="space-y-2">
               <Label>Theme Appearance</Label>
-              <div className="grid grid-cols-3 gap-2.5 max-w-md">
+              <div className="grid max-w-md grid-cols-3 gap-2 sm:gap-2.5">
                 {[
                   { id: 'dark', label: 'Dark', icon: Moon },
                   { id: 'light', label: 'Light', icon: Sun },
@@ -217,7 +217,7 @@ export function SettingsClient({ initialProfile, usage }) {
                       key={opt.id}
                       type="button"
                       onClick={() => handleThemeSelect(opt.id)}
-                      className={`flex items-center justify-center gap-2 rounded-xl border py-2.5 text-sm font-medium transition cursor-pointer ${
+                      className={`flex items-center justify-center gap-1.5 rounded-xl border px-2 py-2.5 text-xs font-medium transition cursor-pointer sm:gap-2 sm:text-sm ${
                         active
                           ? 'border-teal-500 bg-teal-500/15 text-teal-600 dark:text-teal-300'
                           : 'border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
@@ -233,8 +233,8 @@ export function SettingsClient({ initialProfile, usage }) {
 
             {/* Transcript Privacy Consent */}
             <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/45 p-4 space-y-3">
-              <div className="flex items-center justify-between gap-4">
-                <div className="space-y-1">
+              <div className="flex items-start justify-between gap-3 sm:items-center sm:gap-4">
+                <div className="min-w-0 space-y-1">
                   <div className="flex items-center gap-2">
                     <ShieldCheck className="h-4 w-4 text-teal-500" />
                     <Label htmlFor="consent-switch" className="text-sm font-semibold">
@@ -301,11 +301,11 @@ export function SettingsClient({ initialProfile, usage }) {
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <Button type="button" variant="outline" onClick={() => setClearHistoryOpen(true)} className="border-red-500/30 text-red-500 hover:bg-red-500/10">
-            <Trash2 className="h-4 w-4" />
+          <Button type="button" variant="outline" onClick={() => setClearHistoryOpen(true)} className="h-auto min-h-10 w-full whitespace-normal border-red-500/30 py-2.5 text-center text-red-500 hover:bg-red-500/10 sm:w-auto sm:whitespace-nowrap">
+            <Trash2 className="h-4 w-4 shrink-0" />
             Delete All Conversation History
           </Button>
-          <Button type="button" variant="destructive" onClick={() => setDeleteAccountOpen(true)}>
+          <Button type="button" variant="destructive" onClick={() => setDeleteAccountOpen(true)} className="h-auto min-h-10 w-full whitespace-normal py-2.5 text-center sm:w-auto sm:whitespace-nowrap">
             <UserX className="h-4 w-4" />
             Delete Account Permanently
           </Button>

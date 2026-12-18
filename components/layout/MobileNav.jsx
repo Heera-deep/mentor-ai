@@ -41,7 +41,7 @@ export function MobileNav({ open, onOpenChange }) {
       <DialogPrimitive.Portal>
         <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/65 backdrop-blur-sm md:hidden" />
         <DialogPrimitive.Content
-          className="fixed inset-y-0 left-0 z-50 flex w-72 flex-col justify-between border-r border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-2xl focus:outline-none md:hidden"
+          className="fixed inset-y-0 left-0 z-50 flex w-[min(18rem,calc(100vw-2rem))] flex-col justify-between border-r border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-2xl focus:outline-none md:hidden"
         >
           <DialogPrimitive.Title className="sr-only">Navigation menu</DialogPrimitive.Title>
           <DialogPrimitive.Description className="sr-only">

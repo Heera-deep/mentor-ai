@@ -13,7 +13,7 @@ function DashboardSkeleton() {
   return (
     <div className="mx-auto max-w-5xl space-y-8 pt-6">
       <Skeleton className="mx-auto h-48 w-48 rounded-full" />
-      <Skeleton className="mx-auto h-10 w-96" />
+      <Skeleton className="mx-auto h-10 w-full max-w-96" />
       <div className="grid gap-3 sm:grid-cols-3">
         <Skeleton className="h-24 rounded-2xl" />
         <Skeleton className="h-24 rounded-2xl" />

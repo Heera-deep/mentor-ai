@@ -399,10 +399,10 @@ function VoiceSessionInner({ tutor, initialConsent, userId }) {
   return (
     <div className="flex flex-col gap-6 pb-8 lg:flex-row lg:items-start">
       {/* Main Distraction-Free Voice Stage */}
-      <div className="flex flex-1 flex-col items-center">
+      <div className="flex min-w-0 flex-1 flex-col items-center">
         {/* Session Header Bar */}
-        <div className="flex w-full flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/75 px-4 py-3 backdrop-blur-md">
-          <div className="flex items-center gap-3 min-w-0">
+        <div className="flex w-full flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/75 px-3 py-2.5 backdrop-blur-md sm:gap-3 sm:px-4 sm:py-3">
+          <div className="flex min-w-0 flex-1 items-center gap-2.5 sm:gap-3">
             <Button asChild variant="ghost" size="icon" className="h-9 w-9 shrink-0 rounded-xl">
               <Link href={`/tutors/${tutor.id}`} aria-label="Back to tutor settings">
                 <ArrowLeft className="h-4 w-4" />
@@ -411,7 +411,7 @@ function VoiceSessionInner({ tutor, initialConsent, userId }) {
             <div className="min-w-0">
               <div className="flex items-center gap-2">
                 <h1 className="truncate text-base font-semibold sm:text-lg">{tutor.tutor_name}</h1>
-                <Badge variant="secondary" className="hidden sm:inline-flex">{tutor.category}</Badge>
+                <Badge variant="secondary" className="hidden shrink-0 whitespace-nowrap sm:inline-flex">{tutor.category}</Badge>
               </div>
               <p className="truncate text-xs text-[var(--text-muted)]">
                 {tutor.skill_level} • {tutor.preferred_language}
@@ -419,8 +419,8 @@ function VoiceSessionInner({ tutor, initialConsent, userId }) {
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
-            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/70 px-3 py-1.5 font-mono text-xs font-medium">
+          <div className="flex shrink-0 items-center gap-2">
+            <div className="whitespace-nowrap rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/70 px-2.5 py-1.5 font-mono text-xs font-medium sm:px-3">
               {formatClock(elapsedSeconds)} / {formatClock(maxDurationSeconds)}
             </div>
             <Button
@@ -428,7 +428,7 @@ function VoiceSessionInner({ tutor, initialConsent, userId }) {
               variant={transcriptOpen ? 'default' : 'outline'}
               size="sm"
               onClick={() => setTranscriptOpen((o) => !o)}
-              className="rounded-xl"
+              className="shrink-0 whitespace-nowrap rounded-xl"
             >
               <MessageSquare className="h-4 w-4" />
               <span className="hidden sm:inline">Transcript</span>
@@ -447,7 +447,7 @@ function VoiceSessionInner({ tutor, initialConsent, userId }) {
         ) : null}
 
         {/* Center Orb + Live Status */}
-        <div className="my-6 flex w-full max-w-xl flex-col items-center justify-center rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/55 px-6 py-8 text-center backdrop-blur-md sm:py-12">
+        <div className="my-6 flex w-full max-w-xl flex-col items-center justify-center rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/55 px-4 py-6 text-center backdrop-blur-md sm:px-6 sm:py-12">
           <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/80 px-3.5 py-1 text-xs font-medium">
             <span
               className={`h-2 w-2 rounded-full ${
@@ -516,12 +516,12 @@ function VoiceSessionInner({ tutor, initialConsent, userId }) {
                   type="button"
                   size="lg"
                   onClick={() => startVoiceSession({ retryAfterClose: false })}
-                  className="rounded-2xl px-8"
+                  className="w-full rounded-2xl px-5 sm:w-auto sm:px-8"
                 >
                   {phase === 'error' ? <RotateCcw className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
                   {phase === 'error' ? 'Reconnect Voice Session' : 'Start Voice Conversation'}
                 </Button>
-                <Button asChild type="button" size="lg" variant="outline" className="rounded-2xl">
+                <Button asChild type="button" size="lg" variant="outline" className="w-full rounded-2xl sm:w-auto">
                   <Link href={`/tutors/${tutor.id}`}>
                     <Sliders className="h-4 w-4" />
                     Configure

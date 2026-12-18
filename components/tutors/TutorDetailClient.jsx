@@ -97,14 +97,14 @@ export function TutorDetailClient({ tutor, recentSessions }) {
   return (
     <div className="space-y-8 pb-12">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-        <div className="space-y-2">
+        <div className="min-w-0 space-y-2">
           <Link href="/tutors" className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
             <ArrowLeft className="h-3.5 w-3.5" />
             Back to Saved Tutors
           </Link>
-          <div className="flex flex-wrap items-center gap-3">
-            <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{tutorName}</h1>
-            <span className={`rounded-lg border px-2.5 py-0.5 text-xs font-medium ${getGroupBadgeClass(tutor.category_group)}`}>
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+            <h1 className="break-words text-2xl font-bold tracking-tight sm:text-3xl">{tutorName}</h1>
+            <span className={`max-w-full truncate rounded-lg border px-2.5 py-0.5 text-xs font-medium ${getGroupBadgeClass(tutor.category_group)}`}>
               {tutor.category}
             </span>
           </div>
@@ -125,7 +125,7 @@ export function TutorDetailClient({ tutor, recentSessions }) {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-3">
-        <form onSubmit={handleSave} className="space-y-6 lg:col-span-2">
+        <form onSubmit={handleSave} className="min-w-0 space-y-6 lg:col-span-2">
           <Card className="glass-panel">
             <CardHeader>
               <CardTitle>Tutor Configuration</CardTitle>
@@ -252,8 +252,8 @@ export function TutorDetailClient({ tutor, recentSessions }) {
                   className="block rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/45 p-3 transition hover:border-teal-500/40"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-medium">{formatDateTime(sess.started_at)}</span>
-                    <Badge variant="secondary" className="text-[11px] capitalize">{sess.status}</Badge>
+                    <span className="min-w-0 truncate text-xs font-medium">{formatDateTime(sess.started_at)}</span>
+                    <Badge variant="secondary" className="shrink-0 whitespace-nowrap text-[11px] capitalize">{sess.status}</Badge>
                   </div>
                   <p className="mt-1 text-xs text-[var(--text-muted)]">
                     Duration: {formatDuration(sess.duration_seconds)}

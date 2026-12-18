@@ -42,17 +42,19 @@ export function HistoryDetailClient({ session, messages }) {
   return (
     <div className="space-y-6 pb-14">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-        <div className="space-y-2">
+        <div className="min-w-0 space-y-2">
           <Link href="/history" className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
             <ArrowLeft className="h-3.5 w-3.5" />
             Back to Learning History
           </Link>
           <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+            <h1 className="break-words text-2xl font-bold tracking-tight sm:text-3xl">
               {session.tutor_name_snapshot || 'AI Tutor'}
             </h1>
-            <Badge variant="secondary">{session.category_snapshot || 'General'}</Badge>
-            <Badge variant={session.status === 'completed' ? 'default' : 'outline'} className="capitalize">
+            <Badge variant="secondary" className="max-w-full shrink-0">
+              <span className="truncate">{session.category_snapshot || 'General'}</span>
+            </Badge>
+            <Badge variant={session.status === 'completed' ? 'default' : 'outline'} className="shrink-0 whitespace-nowrap capitalize">
               {session.status}
             </Badge>
           </div>
@@ -95,9 +97,9 @@ export function HistoryDetailClient({ session, messages }) {
       {/* Real Session Summary (strictly real webhook status; never fabricated) */}
       <Card className="glass-panel">
         <CardHeader className="pb-2">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <CardTitle className="text-base">Session Summary</CardTitle>
-            <Badge variant={session.summary_status === 'available' ? 'default' : 'secondary'} className="capitalize">
+            <Badge variant={session.summary_status === 'available' ? 'default' : 'secondary'} className="shrink-0 whitespace-nowrap capitalize">
               {session.summary_status}
             </Badge>
           </div>
@@ -148,7 +150,7 @@ export function HistoryDetailClient({ session, messages }) {
                     </div>
                     <div
                       className={cn(
-                        'rounded-2xl px-4 py-2.5 text-sm leading-relaxed',
+                        'break-words rounded-2xl px-4 py-2.5 text-sm leading-relaxed',
                         isAssistant
                           ? 'rounded-tl-sm border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-primary)]'
                           : 'rounded-tr-sm border border-teal-500/30 bg-teal-500/15 text-[var(--text-primary)]'
