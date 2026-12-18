@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import {
   ArrowLeft,
@@ -47,6 +47,7 @@ export function TutorWizard({
   userName = 'Learner',
 }) {
   const router = useRouter();
+  const stepListRef = useRef(null);
   const initialCategory = getCategoryBySlug(initialCategorySlug);
 
   const [step, setStep] = useState(initialGoal ? 2 : 1);
@@ -198,14 +199,35 @@ export function TutorWizard({
     }
   };
 
+  useEffect(() => {
+    const container = stepListRef.current;
+    if (!container || container.scrollWidth <= container.clientWidth) return;
+    const activeBtn = container.querySelector(`[data-step="${step}"]`);
+    if (!activeBtn) return;
+
+    const containerRect = container.getBoundingClientRect();
+    const btnRect = activeBtn.getBoundingClientRect();
+    const targetLeft =
+      container.scrollLeft +
+      (btnRect.left - containerRect.left) -
+      container.clientWidth / 2 +
+      btnRect.width / 2;
+
+    const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    container.scrollTo({
+      left: Math.max(0, targetLeft),
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+    });
+  }, [step]);
+
   const progressValue = Math.round((step / STEPS.length) * 100);
 
   return (
-    <div className="mx-auto max-w-3xl space-y-6 pb-14">
+    <div className="mx-auto w-full min-w-0 max-w-3xl space-y-6 pb-14">
       {/* Header + Progress */}
       <div className="space-y-3">
-        <div className="flex items-center justify-between gap-4">
-          <div>
+        <div className="flex flex-col items-start justify-between gap-2.5 sm:flex-row sm:items-center sm:gap-4">
+          <div className="min-w-0">
             <p className="text-xs font-semibold uppercase tracking-widest text-teal-500">
               Step {step} of {STEPS.length}
             </p>
@@ -213,19 +235,26 @@ export function TutorWizard({
               Personalize Your AI Tutor
             </h1>
           </div>
-          <Badge variant="secondary">{selectedCategory.name}</Badge>
+          <Badge variant="secondary" className="w-fit shrink-0 whitespace-nowrap">
+            {selectedCategory.name}
+          </Badge>
         </div>
 
         <Progress value={progressValue} />
 
-        <div className="grid grid-cols-5 gap-1.5 text-center">
+        <div
+          ref={stepListRef}
+          className="no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-0.5 sm:grid sm:grid-cols-5 sm:overflow-visible sm:pb-0"
+        >
           {STEPS.map((s) => (
             <button
               key={s.id}
+              data-step={s.id}
               type="button"
               disabled={s.id > step}
+              aria-current={s.id === step ? 'step' : undefined}
               onClick={() => s.id < step && setStep(s.id)}
-              className={`rounded-lg py-1.5 text-xs font-medium transition ${
+              className={`inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-lg px-2.5 py-1.5 text-center text-xs font-medium transition sm:px-1 ${
                 s.id === step
                   ? 'bg-teal-500/15 text-teal-600 dark:text-teal-300'
                   : s.id < step
@@ -249,7 +278,7 @@ export function TutorWizard({
         <CardContent className="p-6 sm:p-8">
           {/* STEP 1: CATEGORY */}
           {step === 1 ? (
-            <div className="space-y-5">
+            <div className="min-w-0 space-y-5">
               <div>
                 <h2 className="text-lg font-semibold">Choose a Learning Subject</h2>
                 <p className="text-sm text-[var(--text-secondary)]">
@@ -257,13 +286,13 @@ export function TutorWizard({
                 </p>
               </div>
 
-              <div className="flex flex-wrap gap-1.5">
+              <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible sm:pb-0">
                 {['All', ...CATEGORY_GROUPS.map((g) => g.id)].map((grp) => (
                   <button
                     key={grp}
                     type="button"
                     onClick={() => setGroupFilter(grp)}
-                    className={`rounded-xl border px-3 py-1.5 text-xs font-medium transition cursor-pointer ${
+                    className={`shrink-0 whitespace-nowrap rounded-xl border px-3 py-1.5 text-xs font-medium transition cursor-pointer ${
                       groupFilter === grp
                         ? 'border-teal-500/40 bg-teal-500/15 text-teal-600 dark:text-teal-300'
                         : 'border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
@@ -289,7 +318,7 @@ export function TutorWizard({
                       }`}
                     >
                       <div className="flex w-full items-center justify-between gap-2">
-                        <span className={`rounded-md border px-2 py-0.5 text-[10px] font-medium ${getGroupBadgeClass(cat.group)}`}>
+                        <span className={`shrink-0 whitespace-nowrap rounded-md border px-2 py-0.5 text-[10px] font-medium ${getGroupBadgeClass(cat.group)}`}>
                           {cat.group}
                         </span>
                         {selected ? <Check className="h-4 w-4 text-teal-500" /> : null}
@@ -528,7 +557,7 @@ export function TutorWizard({
                       {selectedCategory.group} • {effectiveCategoryName}
                     </p>
                   </div>
-                  <Badge>{sessionDuration}m session</Badge>
+                  <Badge className="shrink-0 whitespace-nowrap">{sessionDuration}m session</Badge>
                 </div>
 
                 <div className="grid gap-3 text-sm sm:grid-cols-2">
